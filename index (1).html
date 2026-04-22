@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<title>Studomat</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef1f5;
+}
+
+/* HEADER */
+.header {
+    background: #1565c0;
+    color: white;
+    padding: 15px;
+    font-size: 22px;
+    text-align: center;
+}
+
+/* CONTAINER */
+.container {
+    padding: 20px;
+}
+
+/* BUTTON */
+button {
+    background: #1565c0;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* CARD */
+.card {
+    background: white;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.title {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: gray;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">STUDOMAT</div>
+
+<div class="container">
+
+    <button onclick="prikazi()">Pregled podataka</button>
+
+    <div id="sadrzaj" class="hidden">
+
+        <!-- ECTS -->
+        <div class="card">
+            <div class="title">Usporedba upisanih/osvojenih ECTS bodova s generacijom</div>
+            <div class="subtitle">(Izračun je obavljen: 19.4.2026.)</div>
+            <canvas id="ectsChart"></canvas>
+        </div>
+
+        <!-- PREDMETI -->
+        <div class="card">
+            <div class="title">Usporedba upisanih/obavljenih predmeta s generacijom</div>
+            <div class="subtitle">(Izračun je obavljen: 19.4.2026.)</div>
+            <canvas id="predmetiChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function prikazi() {
+    document.getElementById("sadrzaj").classList.remove("hidden");
+    napraviGraf();
+}
+
+function napraviGraf() {
+
+    // ECTS graf (25 umjesto 5)
+    new Chart(document.getElementById("ectsChart"), {
+        type: 'bar',
+        data: {
+            labels: ["Student", "Generacija"],
+            datasets: [
+                {
+                    label: "Obavljeno",
+                    backgroundColor: "#1565c0",
+                    data: [25, 10.3] // 👈 TVOJE
+                },
+                {
+                    label: "Upisano",
+                    backgroundColor: "#ff9800",
+                    data: [60, 60]
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Predmeti graf (5 umjesto 1)
+    new Chart(document.getElementById("predmetiChart"), {
+        type: 'bar',
+        data: {
+            labels: ["Student", "Generacija"],
+            datasets: [
+                {
+                    label: "Obavljeno",
+                    backgroundColor: "#1565c0",
+                    data: [5, 2] // 👈 TVOJE
+                },
+                {
+                    label: "Upisano",
+                    backgroundColor: "#ff9800",
+                    data: [11, 11]
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+}
+
+</script>
+
+</body>
+</html>
